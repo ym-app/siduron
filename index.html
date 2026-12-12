@@ -1292,7 +1292,7 @@ body.is-ayt .txt p.ayt.aytl{font-weight:400;color:inherit}
 
   applyFs(); applyNotes();
   // ---- version line (bottom of settings); build and hash are stamped automatically when the file is prepared ----
-  const APP_VERSION='3.0.0', APP_BUILD=9, APP_HASH='60cda1c';
+  const APP_VERSION='3.0.0', APP_BUILD=10, APP_HASH='611e8fc';
   const verStr=()=>APP_VERSION+' ('+APP_BUILD+') · '+APP_HASH;
   $('appver').textContent='גרסה '+verStr();
   // ---- share & contact ----
@@ -1332,9 +1332,8 @@ body.is-ayt .txt p.ayt.aytl{font-weight:400;color:inherit}
   $('lvshare').addEventListener('click',shareLearn);
   $('contactbtn').addEventListener('click',()=>sendMail('סידור – דיווח על טעות או הצעה','נוסח: '+NUS_NAME[state.n]+'\nמזהה משתמש: '+devId()+'\nגרסה: '+verStr()+'\n\nתוכן הפנייה:\n'));
   $('reportbtn').addEventListener('click',()=>{
-    const name=(PRAYERS.find(x=>x[0]===state.p)||['',''])[1], sec=currentSection();
-    const where=[NUS_NAME[state.n],name,sec].filter(Boolean).join(' · ');
-    sendMail('טעות בסידור – '+where,'נוסח: '+NUS_NAME[state.n]+'\nתפילה: '+name+(sec?'\nקטע: '+sec:'')+'\nמזהה משתמש: '+devId()+'\nגרסה: '+verStr()+'\n\nתיאור הטעות:\n');
+    const name=(PRAYERS.find(x=>x[0]===state.p)||['',''])[1];
+    sendMail('הצעה או טעות','נוסח: '+NUS_NAME[state.n]+'\nתפילה: '+name+'\nמזהה משתמש: '+devId()+'\nגרסה: '+verStr()+'\n\nתיאור הטעות:\n');
   });
 
   // ---- compass to the Temple ----
